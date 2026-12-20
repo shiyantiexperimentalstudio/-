@@ -31,7 +31,7 @@ function job(j,b){
  return title(b?'二轉  /  Lv.50　'+D.names[j]+' → '+a[2]:'一轉  /  Lv.10',a[2])+tabs(all.filter(x=>x[0]==j).map(x=>A('job-'+j+'-'+x[1],(x[1]?'二轉 ':'一轉 ')+x[2],a===x?'sel':'')))+`<div class="duo">${portrait(a,0)+portrait(a,1)}</div>`+p((b?a[3]+'　｜　':'')+w)+tbl(b?[['技能','類型','Lv.1','Lv.20'],...a[4].map(([n,k,l,u])=>[n,k,...[l,u].map(t=>t.split('\n').slice(1).join('\n'))])]:[['技能','上限','MP／冷卻','效果'],...a[4].map(x=>[...x.slice(0,3),x[3]+(D.effects[x[0]]?' '+D.effects[x[0]]:'')])])+tabs([A('jobs','一轉總覽'),A('jobs2','二轉總覽'),A('gear','查看裝備')])
 }
 function doc(k){return D.sections[k].map(([a,b])=>a=='t'?tbl(b):a=='h'?`<h2>${b}</h2>`:p(b)).join('')}
-const pictures={'02':'hud','03':'hero','06':'track','09':'mall'}
+const pictures={'03':'hero','06':'track','09':'mall'}
 const steps=[['hud','建立角色，找到新手教官','登入遊戲後，選空位創造角色。按住右鍵旋轉預覽，用滾輪拉近，再確認外觀。進入遊戲後，與頭上有驚嘆號的新手教官對話，接取「練習一下」。'],['bag','按 I，穿上第一套裝備','教官送的裝備在背包裡。右鍵穿戴，在角色欄右鍵可卸下。滑鼠停在物品上比較數值，拖到窗外前先確認是否要丟棄。'],['skill','按 K，分配技能點','選職業技能，先將冒險者技能點用完。把主動技能拖到快捷欄，Tab 切換目標。先從露珠蛙練習，戰鬥後按 F 拾取。'],['track','按 L，跟著問號走','看「進行中」與右側追蹤。主線依序對話，不必每站重接。每小時三張重複委託要分別找 NPC 接，達標後找藍色問號領獎。'],['mentor','Lv.10 首次轉職','到星泉城中央水池旁找轉職導師。選擇職業後，檢查背包裡的新裝備。若無法轉職，先確認冒險者技能點是否用盡。'],['world','Lv.50 前往翠灣港','M 打開大地圖，按右鍵看世界地圖。經月環、銀樺林台、曜砂城往翠灣港找進階職業導師。首次抵達城鎮後再使用傳送師。']]
 function teach(){return title('FIRST STEPS','冒險的第一天')+tabs([A('02','完整操作表'),A('jobs','一轉職業'),A('faq','常見問題')])+steps.map(([id,a,b],i)=>`<h2>0${i+1}　${a}</h2>`+p(b)+pic(id,a)).join('')}
 const details=a=>a.map(([t,s])=>`<details><summary>${t}</summary>${p(s)}</details>`).join('')
@@ -60,7 +60,7 @@ function render(){
  $('hero').hidden=!home
  let out=''
  if(home)out=`<div class="cols"><div><small>WHAT’S NEW</small><h2>最新消息</h2>${news()}</div><div class="promo"><img src="c2_3_1.png?v=147" alt="雷法"><small>THE SEVENTH CHIME</small><h2>泉鐘只該<br>響六次。</h2>${A('read-0','閱讀《第七響》 →')}</div></div><h2>選擇你的第一個職業</h2>`+gallery(jobs)+link('jobs2','查看二轉分支 →')
- else if(k==='archive')out=title('UPDATE','七泉塔｜冒險指南更新')+pic('hero','角色裝備')+'<h2>選擇你的職業</h2><p>男女角色採用相同身高與體型。從冒險者出發，10 級先選擇一轉職業，50 級再到翠灣港尋找進階職業導師。職業圖鑑可以並排查看男女裝備與各分支技能。</p>'+tabs([A('jobs2','二轉圖鑑'),A('shop','商城商品'),A('06','任務追蹤')])+'<h2>第一次出發</h2><p>先在官網註冊，安裝啟動器並完成更新，按「開始遊戲」後再輸入帳號密碼。進入星泉城後，向新手教官領取裝備，打開背包穿戴，再去找露珠蛙。</p>'+pic('bag','新手裝備與背包')+'<h2>找隊友一起出發</h2><p>按 Y 開啟好友與組隊，按 M 查看地圖。挑戰一般副本可組成五人隊伍；第七泉塔則由五支隊伍共同挑戰四層塔樓、七位守關者。</p>'+link('dungeon','查看副本指南')
+ else if(k==='archive')out=title('UPDATE','七泉塔｜冒險指南更新')+'<h2>選擇你的職業</h2><p>男女角色採用相同身高與體型。從冒險者出發，10 級先選擇一轉職業，50 級再到翠灣港尋找進階職業導師。職業圖鑑可以並排查看男女裝備與各分支技能。</p>'+tabs([A('jobs2','二轉圖鑑'),A('shop','商城商品'),A('06','任務追蹤')])+'<h2>第一次出發</h2><p>先在官網註冊，安裝啟動器並完成更新，按「開始遊戲」後再輸入帳號密碼。進入星泉城後，向新手教官領取裝備，打開背包穿戴，再去找露珠蛙。</p>'+'<h2>找隊友一起出發</h2><p>按 Y 開啟好友與組隊，按 M 查看地圖。挑戰一般副本可組成五人隊伍；第七泉塔則由五支隊伍共同挑戰四層塔樓、七位守關者。</p>'+link('dungeon','查看副本指南')
  else if(k=='news'||k=='patch')out=title('NEWS',labels[k])+news()+pic(k=='news'?'mall':'mentor','更新內容')
  else if(k=='start')out=teach()
  else if(k=='jobs'||k=='jobs2')out=title('CLASS GUIDE',k=='jobs'?'一轉 · 六種職業':'二轉 · 十九條分支')+tabs([A('jobs','一轉 Lv.10',k=='jobs'?'sel':''),A('jobs2','二轉 Lv.50',k=='jobs2'?'sel':''),A('gear','裝備圖鑑')])+(k=='jobs'?p(steps[4][2])+gallery(jobs)+pic('mentor','轉職導師'):jobs.map(x=>`<h2>${x[2]}</h2>`+gallery(D.classes.filter(y=>x[0]==y[0]))).join(''))
@@ -78,7 +78,7 @@ function render(){
  else if(k=='systems')out=title('GUIDE','所有功能')+Object.entries(menu).slice(1).map(([n,list])=>`<h2>${n}</h2>`+tabs(Object.entries(list).map(x=>A(...x)))).join('')+doc('02')
 
  else if(k=='craft')out='<h2>配方等級與製作經驗</h2><p>學會該生活技能後，材料足夠就能製作。低於配方等級或超過該階段上限仍可取得成品，但不給經驗。符合範圍每次 +50，滿 100 級不再增加。以清單每列 EXP 為準。</p>'+doc('附錄 B')
- else if(k==='05')out=doc(k)
+ else if(k==='02'||k==='05')out=doc(k)
  else if(k==='07')out=wrap163(image163('refine','武器商人｜選擇武器後，先看安定值、成功率和所需材料。'))+doc(k)
  else if(k==='08')out=wrap163(image163('vendor','藥水商人｜左側選擇商品，右側查看自己的背包。'))+doc(k)
  else if(k==='10')out=wrap163(image163('life','按 K → 生活技能 → 製造系，查看釣魚等級和經驗。'))+doc(k)
