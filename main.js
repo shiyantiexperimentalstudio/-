@@ -1,6 +1,6 @@
 (function web(){
-const $=k=>document.getElementById(k),A=(key,title,cls='')=>`<a class="${cls}" href="#${key}">${title}</a>`,link=(k,t)=>A(k,t,'gold'),tabs=a=>`<div class="tabs">${a.join('')}</div>`,pic=(k,t)=>`<a href="guide-${k}.jpg" target="_blank"><img loading="lazy" class="guide" src="guide-${k}.jpg" alt="${t}"></a>`,title=(a,b)=>`<small>${a}</small><h1>${b}</h1>`,p=t=>`<p>${t}</p>`,tbl=a=>`<div class="scroll"><table>${a.map((r,i)=>`<tr>${r.map(v=>i?`<td>${v}</td>`:`<th>${v}</th>`).join('')}</tr>`).join('')}</table></div>`,menu={
-'最新消息':{news:'更新情報',shop:'商城上架',patch:'冒險者快報'},
+const $=k=>document.getElementById(k),A=(key,title,cls='')=>`<a class="${cls}" href="#${key}">${title}</a>`,link=(k,t)=>A(k,t,'gold'),tabs=a=>`<div class="tabs">${a.join('')}</div>`,pic=(k,t)=>`<a href="guide-${k}.jpg?v=139" target="_blank"><img loading="lazy" class="guide" src="guide-${k}.jpg?v=139" alt="${t}"></a>`,title=(a,b)=>`<small>${a}</small><h1>${b}</h1>`,p=t=>`<p>${t}</p>`,tbl=a=>`<div class="scroll"><table>${a.map((r,i)=>`<tr>${r.map(v=>i?`<td>${v}</td>`:`<th>${v}</th>`).join('')}</tr>`).join('')}</table></div>`,menu={
+'最新消息':{latest:'本版更新',news:'更新情報',shop:'商城上架',patch:'冒險者快報'},
 '遊戲介紹':{intro:'世界觀',start:'新手教學','02':'操作方式',faq:'常見問題'},
 '職業殿堂':{jobs:'一轉職業',jobs2:'二轉職業','03':'成長與戰鬥',gear:'武器與防具'},
 '世界探索':{world:'六國地圖','05':'怪物圖鑑',dungeon:'副本與團本','06':'主線與官階'},
@@ -19,11 +19,11 @@ audio.onplay=()=>$('music').textContent='Ⅱ 暫停';audio.onpause=()=>$('music'
 $('music').onclick=()=>audio.paused?audio.play():audio.pause()
 $('songs').onchange=()=>{audio.src=$('songs').value;audio.play()}
 let idx=0
-window.slide=(inc,fixed)=>{idx=fixed??((idx+inc+3)%3);$('art').src=['title.png','guide-mentor.jpg','guide-world.jpg'][idx];$('art').style.filter=idx?'brightness(.72)':'';$('caption').textContent=['','六條道路\n十九種選擇','從星泉到日輪\n沿著第七響前行'][idx];$('cta').href='#'+['start','jobs','world'][idx];$('cta').textContent=['新手指南','探索職業','六國地圖'][idx]+'　→';document.querySelectorAll('.pip').forEach((n,i)=>n.classList.toggle('now',i===idx))}
-const headlines=[['更新','重置卷登場：屬性與技能點各自重新分配','shop'],['職業','從六種一轉職業，走向十九條進階路線','jobs2'],['任務','交完上一份卷宗，下一位證人就會出現在追蹤欄','06'],['探險','第七泉塔開放紀行：四層塔樓與七位守關者','dungeon'],['生活','沿岸釣魚手冊：二十五處水域與五十種魚','10']]
+window.slide=(inc,fixed)=>{idx=fixed??((idx+inc+3)%3);$('art').src=['title.png','guide-mentor.jpg?v=139','guide-world.jpg?v=139'][idx];$('art').style.filter=idx?'brightness(.72)':'';$('caption').textContent=['','六條道路\n十九種選擇','從星泉到日輪\n沿著第七響前行'][idx];$('cta').href='#'+['start','jobs','world'][idx];$('cta').textContent=['新手指南','探索職業','六國地圖'][idx]+'　→';document.querySelectorAll('.pip').forEach((n,i)=>n.classList.toggle('now',i===idx))}
+const headlines=[['更新','七泉塔｜全職業新立像、技能與商城指南','latest'],['更新','重置卷登場：屬性與技能點各自重新分配','shop'],['職業','從六種一轉職業，走向十九條進階路線','jobs2'],['任務','交完上一份卷宗，下一位證人就會出現在追蹤欄','06'],['探險','第七泉塔開放紀行：四層塔樓與七位守關者','dungeon'],['生活','沿岸釣魚手冊：二十五處水域與五十種魚','10']]
 const news=()=>headlines.map(([a,b,k])=>A(k,`<span>${a}</span>${b}`,'notice')).join('')
 const jobs=D.names.slice(1).map((t,j)=>[j+1,0,t,'一轉',D.skills[j]]),all=jobs.concat(D.classes)
-function portrait([j,b,n],sex){return `<img loading="lazy" src="c${j}_${b}_${sex}.png" alt="${n}・${sex?'女':'男'}">`}
+function portrait([j,b,n],sex){return `<img loading="lazy" src="c${j}_${b}_${sex}.png?v=139" alt="${n}・${sex?'女':'男'}">`}
 function gallery(rows){return `<div class="gallery">${rows.map(([j,b,n],i)=>A('job-'+j+'-'+b,portrait([j,b,n],i%2)+`<small>${b?'二轉 · '+D.names[j]:'一轉 · Lv.10'}</small>${n}`,'portrait')).join('')}</div>`}
 function job(j,b){
  let a=all.find(r=>r[0]==j&&r[1]==b);if(!a)return gallery(jobs)
@@ -50,6 +50,7 @@ function render(){
  $('hero').hidden=!home
  let out=''
  if(home)out=`<div class="cols"><div><small>WHAT’S NEW</small><h2>最新消息</h2>${news()}</div><div class="promo"><img src="c2_3_1.png" alt="雷法"><small>THE SEVENTH CHIME</small><h2>泉鐘只該<br>響六次。</h2>${A('read-0','閱讀《第七響》 →')}</div></div><h2>選擇你的第一個職業</h2>`+gallery(jobs)+link('jobs2','查看二轉分支 →')
+ else if(k==='latest')out=title('UPDATE','七泉塔｜冒險指南更新')+pic('hero','角色裝備')+'<h2>選擇你的職業</h2><p>男女角色採用相同身高與體型。從冒險者出發，10 級先選擇一轉職業，50 級再到翠灣港尋找進階職業導師。職業圖鑑可以並排查看男女裝備與各分支技能。</p>'+tabs([A('jobs2','二轉圖鑑'),A('shop','商城商品'),A('06','任務追蹤')])+'<h2>第一次出發</h2><p>先在官網註冊，安裝啟動器並完成更新，按「開始遊戲」後再輸入帳號密碼。進入星泉城後，向新手教官領取裝備，打開背包穿戴，再去找露珠蛙。</p>'+pic('mentor','新手教官')+'<h2>找隊友一起出發</h2><p>按 Y 開啟好友與組隊，按 M 查看地圖。挑戰一般副本可組成五人隊伍；第七泉塔則由五支隊伍共同挑戰四層塔樓、七位守關者。</p>'+link('dungeon','查看副本指南')
  else if(k=='news'||k=='patch')out=title('NEWS',labels[k])+news()+pic(k=='news'?'mall':'mentor','更新內容')
  else if(k=='start')out=teach()
  else if(k=='jobs'||k=='jobs2')out=title('CLASS GUIDE',k=='jobs'?'一轉 · 六種職業':'二轉 · 十九條分支')+tabs([A('jobs','一轉 Lv.10',k=='jobs'?'sel':''),A('jobs2','二轉 Lv.50',k=='jobs2'?'sel':''),A('gear','裝備圖鑑')])+(k=='jobs'?p(steps[4][2])+gallery(jobs)+pic('mentor','轉職導師'):jobs.map(x=>`<h2>${x[2]}</h2>`+gallery(D.classes.filter(y=>x[0]==y[0]))).join(''))
@@ -60,7 +61,7 @@ function render(){
  else if(k=='world')out=title('ATLAS','從星泉城到黎明天門')+p('練習場 → 星泉城 → 霜嶺河谷 → 月環森境。往蕨影高地可進苔光石窟，往銀樺林台則可到曜砂城。')+pic('world','世界地圖')+D.regions.map((n,i)=>`<h2>${n}</h2><b>${D.maps.slice(8+5*i,13+5*i).join(' → ')}</b>`+p(D.arc[i].replaceAll('|',''))).join('')+link('field','讀取野外證詞')
  else if(k=='field')out=title('FIELD NOTES','二十八份野外證詞')+details(D.details.filter(([n])=>n.includes('／')).map(([n,t])=>{let i=D.maps.findIndex(s=>n.startsWith(s));return [n,t+' '+(D.fields[i]||'')+' '+(D.mobs[i]||[]).map(([mob,l])=>mob+' Lv.'+l).join('、')]}))
  else if(k=='dungeon')out=title('DUNGEONS　/　內含劇情','五座洞窟與第七泉塔')+p('六國各保管一把閘鑰。第三、第五把藏在聖城的戰史和霜冠的冰下，不從首領身上拾取。')+details(D.details.filter(([n])=>!n.includes('／')))+link('05','查詢等級與首領')
- else if(k=='shop')out=title('SHOP','商城商品一覽')+pic('mall','商城介面')+D.goods.map(([cat,id,price,[text,female]])=>`<div class="item">${icon(id)}<div><small>${cat}</small><br><b>${text.split('\n')[0].replace('280 點','100 點')}</b>${text==female?'':'　／　'+female.split(' · ')[1].split('　')[0]}${p(text.split('\n').slice(1).join('\n'))}</div></div>`).join('')
+ else if(k=='shop')out=title('SHOP','商城商品一覽')+pic('mall','商城介面')+D.goods.map(([cat,id,price,[text,female]])=>`<div class="item">${icon(id)}<div><small>${cat}</small><br><b>${text.split('\n')[0]}</b>${text==female?'':'　／　'+female.split(' · ')[1].split('　')[0]}${p(text.split('\n').slice(1).join('\n'))}</div></div>`).join('')
  else if(k=='gear'||k=='items')out=title('CATALOGUE',k=='gear'?'職業武器與防具':'道具圖鑑')+(k=='gear'?'<select id="profession" aria-label="職業"><option value="">所有職業</option>'+all.map((r,i)=>`<option value="${i<6?-r[0]:i-5}">${i<6?'一轉':'二轉'} · ${r[2]}</option>`).join('')+'</select> ':tabs([A('gear','職業裝備'),A('10','採集材料與魚種'),A('shop','商城商品')]))+filter()
  else if(k=='album')out=title('GALLERY','遊戲圖集')+'<details><summary>泉鏡圖錄 · 怪物原畫</summary><img width=100% src=page0.png><img width=100% src=page1.png></details>'+['hud','hero','bag','skill','mentor','track','world','mall'].map(id=>pic(id,id)).join('')
  else if(k=='faq')out=title('FAQ','常見問題')+details([['一轉按鈕為何是灰色？','需要等級 10，並先分配所有冒險者技能點。'],['如何重新分配點數？','商城 → 道具。兩種重置卷各 250 點，右鍵確認後使用。'],['為什麼不能傳送？','要先造訪目的城鎮，並有足夠旅費。'],['怎麼離開卡住的地方？','按 ESC，選擇卡點（脫困）。'],['為何不能釣魚？','裝備釣竿並帶上魚餌，站在岸邊，星泉城水池不開放。'],['下一章怎麼接？','主線交卷後自動追蹤，按 L 查看下一站和等級門檻。']])
@@ -70,14 +71,7 @@ function render(){
  else out=teach()
  const newGuide='<h2>七泉塔｜旅行準備</h2><p>背包初始 30 格、個人倉庫 20 格、衣櫥各分類 10 格。每張擴充卷增加 10 格，上限 200 格。衣櫥只需一張就能同時擴充套裝、武器、披風與其他四欄。</p><p>在衣櫥右鍵套用外觀，再按一次即可取消。想改變髮型或臉型，請在背包使用對應變更卷。向泡點商人兌換的哈士奇和黑貓是陪伴寵物，不能使用升級卷。</p>'
  if(k==='systems'||k==='09')out=newGuide+out
- if(k==='shop')out=title('SHOP','商城與泡點')+newGuide+[
- ['時裝','雙晶幻武','100','改變武器外觀，不變更原裝備能力。'],
- ['坐騎','白馬、黑馬','各 150','騎乘時步行速度增加 20%，跑速增加 50%。攻擊時自動下馬。'],
- ['寵物','寵物升級卷','100','一般寵物提升一級，最高三級。'],
- ['道具','背包、倉庫、時裝擴充卷','各 50','請按需要擴充的空間選購。'],
- ['道具','無視綁定卷','80','解除一件點裝的綁定，方便上架拍賣場。'],
- ['道具','髮型、臉型變更卷','各 50','在原地開啟對應的外觀選單。']
- ].map(([cat,n,v,d])=>`<div class="item"><small>${cat}</small><div><b>${n}　${v} 點</b><p>${d}</p></div></div>`).join('')+out
+ if(k==='shop')out=out.replace(pic('mall','商城介面'),newGuide+pic('mall','商城介面'))
  $('body').innerHTML=out
  if($('query')){$('query').oninput=()=>find(k);if($('profession'))$('profession').onchange=()=>find(k);find(k)}
  document.title='雷沃林｜'+(labels[k]||'第七響');scrollTo(0,0);shut()
