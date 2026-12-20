@@ -20,7 +20,7 @@ $('music').onclick=()=>audio.paused?audio.play():audio.pause()
 $('songs').onchange=()=>{audio.src=$('songs').value;audio.play()}
 let idx=0
 window.slide=(inc,fixed)=>{idx=fixed??((idx+inc+3)%3);$('art').src=['title.png','guide-mentor.jpg?v=145','guide-world.jpg?v=145'][idx];$('art').style.filter=idx?'brightness(.72)':'';$('caption').textContent=['','六條道路\n十九種選擇','從星泉到日輪\n沿著第七響前行'][idx];$('cta').href='#'+['start','jobs','world'][idx];$('cta').textContent=['新手指南','探索職業','六國地圖'][idx]+'　→';document.querySelectorAll('.pip').forEach((n,i)=>n.classList.toggle('now',i===idx))}
-const headlines=[['指南','婚禮套裝、冒險夥伴與生活技能','latest'],['更新','公會新居｜從噴泉廣場走進城堡大廳','latest'],['公會','據點戰與領地戰：主堡攻防、加時與稅金','war'],['商城','小屋與公會家具｜金幣、點數價目表','furniture'],['時裝','三季實穿｜薄荷海風、格紋與初雪','fashion'],['更新','七泉塔｜全職業新立像、技能與商城指南','archive'],['更新','重置卷登場：屬性與技能點各自重新分配','shop'],['職業','從六種一轉職業，走向十九條進階路線','jobs2'],['任務','交完上一份卷宗，下一位證人就會出現在追蹤欄','06'],['探險','第七泉塔開放紀行：四層塔樓與七位守關者','dungeon'],['生活','沿岸釣魚手冊：二十五處水域與五十種魚','10']]
+const headlines=[['時裝','20 系列男女實穿｜雙晶幻武與幻盾九色光暈','shop'],['指南','婚禮套裝、冒險夥伴與生活技能','latest'],['更新','公會新居｜從噴泉廣場走進城堡大廳','latest'],['公會','據點戰與領地戰：主堡攻防、加時與稅金','war'],['商城','小屋與公會家具｜金幣、點數價目表','furniture'],['時裝','三季實穿｜薄荷海風、格紋與初雪','fashion'],['更新','七泉塔｜全職業新立像、技能與商城指南','archive'],['更新','重置卷登場：屬性與技能點各自重新分配','shop'],['職業','從六種一轉職業，走向十九條進階路線','jobs2'],['任務','交完上一份卷宗，下一位證人就會出現在追蹤欄','06'],['探險','第七泉塔開放紀行：四層塔樓與七位守關者','dungeon'],['生活','沿岸釣魚手冊：二十五處水域與五十種魚','10']]
 const news=()=>headlines.map(([a,b,k])=>A(k,`<span>${a}</span>${b}`,'notice')).join('')
 const jobs=D.names.slice(1).map((t,j)=>[j+1,0,t,'一轉',D.skills[j]]),all=jobs.concat(D.classes)
 function portrait([j,b,n],sex){return `<img loading="lazy" src="c${j}_${b}_${sex}.png?v=147" alt="${n}・${sex?'女':'男'}">`}
@@ -101,6 +101,14 @@ function render(){
  if(k==='fashion')out+=wrap163(wedding164())
  if(k==='furniture')out=wrap163(image163('house','小屋家具實品'))+out
  if(k==='patch')out=title('NEWS',labels[k])+news()
+ if(['shop','latest','fashion'].includes(k)){
+ const series=["星港領航","紅茶獵人","青瓷雨","月桂樂章","黑莓夜巡","珊瑚潛旅","橙花日記","霓虹快遞","薄荷冰室","晚霞祭典","霜羽華爾滋","焦糖書店","午夜車站","雪莓滑雪","銀河占星","墨竹劍客","沙海尋寶","玫瑰紙牌","蒸汽時計","白夜薔薇"], tones=["紅", "橙", "黃", "綠", "冰藍", "深藍", "紫", "粉", "白"]
+ const frame=(i,n,src,label)=>`<span role="img" aria-label="${label}" style="display:block;flex:1;aspect-ratio:340/400;background:url(${src}166.webp) ${100*(i%n)/(n-1)}% ${100*Math.floor(i/n)/(n===8?4:2)}% / ${100*n}% auto no-repeat"></span>`
+ out=`<section style="margin:1em auto 2em"><small>RHAEVORYN　／　COLLECTION 01</small><h2>二十款時裝，四十種剪裁</h2><p>從星港領航到白夜薔薇，每款都有男女兩種版型。在商城「時裝 → 套裝」選購，右鍵穿脫，不改變裝備能力。</p>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:15px">${series.map((v,i)=>`<article style="border-radius:10px;overflow:hidden;background:#304956;text-align:center"><div style="display:flex">${frame(i*2,8,'runway',v+' 男款')}${frame(i*2+1,8,'runway',v+' 女款')}</div><div style="color:#ffe3aa;padding:8px">${v}</div></article>`).join('')}</div>
+ <h2>雙晶幻武與雙晶幻盾｜九色光暈</h2><p>在「時裝衣櫥 → 武器」分別為武器和盾牌選色。兩者可同時啟用，選「原色」即可恢復原本外觀。光暈不受精煉等級影響。</p>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${tones.map((v,i)=>`<div style="text-align:center;background:#304956;color:white;border-radius:8px;overflow:hidden;padding-bottom:8px"><div style="display:flex">${frame(i,3,'halo',v+'光暈')}</div>${v}</div>`).join('')}</div></section>`+out
+ }
  $('body').innerHTML=out
  if($('query')){$('query').oninput=()=>find(k);if($('profession'))$('profession').onchange=()=>find(k);find(k)}
  document.title='雷沃林｜'+(labels[k]||'第七響');scrollTo(0,0);shut()
