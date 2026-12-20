@@ -3,7 +3,7 @@ const $=k=>document.getElementById(k),A=(key,title,cls='')=>`<a class="${cls}" h
 '最新消息':{latest:'本版更新',news:'更新情報',shop:'商城上架',patch:'冒險者快報'},
 '遊戲介紹':{intro:'世界觀',start:'新手教學','02':'操作方式',faq:'常見問題'},
 '職業殿堂':{jobs:'一轉職業',jobs2:'二轉職業','03':'成長與戰鬥',gear:'武器與防具'},
-'世界探索':{world:'六國地圖','05':'怪物圖鑑',dungeon:'副本與團本','06':'主線與官階'},
+'世界探索':{world:'六國地圖','05':'怪物圖鑑',dungeon:'副本與團本',finder:'J 鍵排本與入口','06':'主線與官階'},
 '冒險指南':{systems:'所有功能','07':'裝備精煉','08':'商人與倉庫','09':'商城與泡點','10':'採集與釣魚',craft:'製作配方','11':'寵物與騎乘','12':'社交與家園','13':'公會經營'},
 '星泉書庫':{story:'第七響全篇',field:'野外證詞',album:'遊戲圖集',items:'道具圖鑑'}}
 const labels=Object.assign({},...Object.values(menu))
@@ -66,12 +66,14 @@ function render(){
  else if(k=='album')out=title('GALLERY','遊戲圖集')+'<details><summary>泉鏡圖錄 · 怪物原畫</summary><img width=100% src=page0.png><img width=100% src=page1.png></details>'+['hud','hero','bag','skill','mentor','track','world','mall'].map(id=>pic(id,id)).join('')
  else if(k=='faq')out=title('FAQ','常見問題')+details([['一轉按鈕為何是灰色？','需要等級 10，並先分配所有冒險者技能點。'],['如何重新分配點數？','商城 → 道具。兩種重置卷各 250 點，右鍵確認後使用。'],['為什麼不能傳送？','要先造訪目的城鎮，並有足夠旅費。'],['怎麼離開卡住的地方？','按 ESC，選擇卡點（脫困）。'],['為何不能釣魚？','裝備釣竿並帶上魚餌，站在岸邊，星泉城水池不開放。'],['下一章怎麼接？','主線交卷後自動追蹤，按 L 查看下一站和等級門檻。']])
  else if(k=='systems')out=title('GUIDE','所有功能')+Object.entries(menu).slice(1).map(([n,list])=>`<h2>${n}</h2>`+tabs(Object.entries(list).map(x=>A(...x)))).join('')+doc('02')
- else if(k=='craft')out=doc('附錄 B')
+ else if(k==='finder')out=title('EXPEDITION','副本與團本配對')+`<article><h2>第一次，沿山路走進去</h2><p>達到等級後，親自穿過山洞或踏入第七泉塔，抵達內部入口才會開通。每個角色、每座副本分開記錄，探索外圍地圖不算。</p><h2>再訪，按 J 找隊友</h2><p>未組隊時在戶外按 J，選「副本」或「團本」，再選坦克、治療或輸出。每隊需要一位坦克、一位治療和三位輸出。一般副本滿五人，第七泉塔集齊五隊共二十五人後，所有人會收到傳送邀請。</p><p>請在 30 秒內確認。全員同意才會傳送至內部入口，有人拒絕、離線或逾時則取消配對。此功能需伺服器與遊戲更新後使用。</p><h2>入口實景｜五座山洞與四層泉塔</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:24px"><figure style="margin:0"><img style="display:block;width:100%;border-radius:8px" loading="lazy" src="gate151-4.jpg" alt="蕨影高地的苔光石窟入口"><figcaption>Lv.15　苔光石窟 · 蕨影高地　5 人</figcaption></figure><figure style="margin:0"><img style="display:block;width:100%;border-radius:8px" loading="lazy" src="gate151-12.jpg" alt="巨木岬的潮根沉穴入口"><figcaption>Lv.40　潮根沉穴 · 巨木岬　5 人</figcaption></figure><figure style="margin:0"><img style="display:block;width:100%;border-radius:8px" loading="lazy" src="gate151-17.jpg" alt="燧石峽的熔鐵礦坑入口"><figcaption>Lv.52　熔鐵礦坑 · 燧石峽　5 人</figcaption></figure><figure style="margin:0"><img style="display:block;width:100%;border-radius:8px" loading="lazy" src="gate151-27.jpg" alt="幽影裂谷的無燈深窟入口"><figcaption>Lv.76　無燈深窟 · 幽影裂谷　5 人</figcaption></figure><figure style="margin:0"><img style="display:block;width:100%;border-radius:8px" loading="lazy" src="gate151-36.jpg" alt="流金階地的葬日王陵入口"><figcaption>Lv.96　葬日王陵 · 流金階地　5 人</figcaption></figure><figure style="margin:0"><img style="display:block;width:100%;border-radius:8px" loading="lazy" src="gate151-37.jpg" alt="黎明天門的第七泉塔入口"><figcaption>Lv.100　第七泉塔 · 黎明天門　25 人</figcaption></figure></div></article>`
+ else if(k=='craft')out='<h2>配方等級與製作經驗</h2><p>學會該生活技能後，材料足夠就能製作。低於配方等級或超過該階段上限仍可取得成品，但不給經驗。符合範圍每次 +50，滿 100 級不再增加。以清單每列 EXP 為準。</p>'+doc('附錄 B')
  else if(pictures[k])out=pic(pictures[k],labels[k])+doc(k)
  else out=teach()
  const newGuide='<h2>七泉塔｜旅行準備</h2><p>背包初始 30 格、個人倉庫 20 格、衣櫥各分類 10 格。每張擴充卷增加 10 格，上限 200 格。衣櫥只需一張就能同時擴充套裝、武器、披風與其他四欄。</p><p>在衣櫥右鍵套用外觀，再按一次即可取消。想改變髮型或臉型，請在背包使用對應變更卷。向泡點商人兌換的哈士奇和黑貓是陪伴寵物，不能使用升級卷。</p>'
  if(k==='systems'||k==='09')out=newGuide+out
  if(k==='shop')out=out.replace(pic('mall','商城介面'),newGuide+pic('mall','商城介面'))
+ if(k==='dungeon')out='<p><a href="#finder">按 J 尋找隊伍｜查看六處入口與開通方式 →</a></p>'+out
  $('body').innerHTML=out
  if($('query')){$('query').oninput=()=>find(k);if($('profession'))$('profession').onchange=()=>find(k);find(k)}
  document.title='雷沃林｜'+(labels[k]||'第七響');scrollTo(0,0);shut()
