@@ -6,7 +6,9 @@
  let timer,last=0
  async function refresh(){
   const login=document.querySelector('#nav .member'),token=sessionStorage.getItem(key),id=++last
-  if(!login||!token)return
+  if(!login)return
+  login.after(panel)
+  if(!token)return
   try{
    const response=await fetch(portal+'/display145',{method:'POST',body:token,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'})
    if(!response.ok)throw Error()
