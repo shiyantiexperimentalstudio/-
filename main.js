@@ -60,7 +60,7 @@ function render(){
  else if(k=='world')out=title('ATLAS','從星泉城到黎明天門')+p('練習場 → 星泉城 → 霜嶺河谷 → 月環森境。往蕨影高地可進苔光石窟，往銀樺林台則可到曜砂城。')+pic('world','世界地圖')+D.regions.map((n,i)=>`<h2>${n}</h2><b>${D.maps.slice(8+5*i,13+5*i).join(' → ')}</b>`+p(D.arc[i].replaceAll('|',''))).join('')+link('field','讀取野外證詞')
  else if(k=='field')out=title('FIELD NOTES','二十八份野外證詞')+details(D.details.filter(([n])=>n.includes('／')).map(([n,t])=>{let i=D.maps.findIndex(s=>n.startsWith(s));return [n,t+' '+(D.fields[i]||'')+' '+(D.mobs[i]||[]).map(([mob,l])=>mob+' Lv.'+l).join('、')]}))
  else if(k=='dungeon')out=title('DUNGEONS　/　內含劇情','五座洞窟與第七泉塔')+p('六國各保管一把閘鑰。第三、第五把藏在聖城的戰史和霜冠的冰下，不從首領身上拾取。')+details(D.details.filter(([n])=>!n.includes('／')))+link('05','查詢等級與首領')
- else if(k=='shop')out=title('SHOP','商城商品一覽')+pic('mall','商城介面')+D.goods.map(([cat,id,price,[text,female]])=>`<div class="item">${icon(id)}<div><small>${cat}</small><br><b>${text.split('\n')[0]}</b>${text==female?'':'　／　'+female.split(' · ')[1].split('　')[0]}${p(text.split('\n').slice(1).join('\n'))}</div></div>`).join('')
+ else if(k=='shop')out=title('SHOP','商城商品一覽')+pic('mall','商城介面')+D.goods.map(([cat,id,price,[text,female]])=>`<div class="item">${icon(id)}<div><small>${cat}</small><br><b>${text.split('\n')[0].replace('280 點','100 點')}</b>${text==female?'':'　／　'+female.split(' · ')[1].split('　')[0]}${p(text.split('\n').slice(1).join('\n'))}</div></div>`).join('')
  else if(k=='gear'||k=='items')out=title('CATALOGUE',k=='gear'?'職業武器與防具':'道具圖鑑')+(k=='gear'?'<select id="profession" aria-label="職業"><option value="">所有職業</option>'+all.map((r,i)=>`<option value="${i<6?-r[0]:i-5}">${i<6?'一轉':'二轉'} · ${r[2]}</option>`).join('')+'</select> ':tabs([A('gear','職業裝備'),A('10','採集材料與魚種'),A('shop','商城商品')]))+filter()
  else if(k=='album')out=title('GALLERY','遊戲圖集')+'<details><summary>泉鏡圖錄 · 怪物原畫</summary><img width=100% src=page0.png><img width=100% src=page1.png></details>'+['hud','hero','bag','skill','mentor','track','world','mall'].map(id=>pic(id,id)).join('')
  else if(k=='faq')out=title('FAQ','常見問題')+details([['一轉按鈕為何是灰色？','需要等級 10，並先分配所有冒險者技能點。'],['如何重新分配點數？','商城 → 道具。兩種重置卷各 250 點，右鍵確認後使用。'],['為什麼不能傳送？','要先造訪目的城鎮，並有足夠旅費。'],['怎麼離開卡住的地方？','按 ESC，選擇卡點（脫困）。'],['為何不能釣魚？','裝備釣竿並帶上魚餌，站在岸邊，星泉城水池不開放。'],['下一章怎麼接？','主線交卷後自動追蹤，按 L 查看下一站和等級門檻。']])
@@ -68,6 +68,16 @@ function render(){
  else if(k=='craft')out=doc('附錄 B')
  else if(pictures[k])out=pic(pictures[k],labels[k])+doc(k)
  else out=teach()
+ const newGuide='<h2>七泉塔｜旅行準備</h2><p>背包初始 30 格、個人倉庫 20 格、衣櫥各分類 10 格。每張擴充卷增加 10 格，上限 200 格。衣櫥只需一張就能同時擴充套裝、武器、披風與其他四欄。</p><p>在衣櫥右鍵套用外觀，再按一次即可取消。想改變髮型或臉型，請在背包使用對應變更卷。向泡點商人兌換的哈士奇和黑貓是陪伴寵物，不能使用升級卷。</p>'
+ if(k==='systems'||k==='09')out=newGuide+out
+ if(k==='shop')out=title('SHOP','商城與泡點')+newGuide+[
+ ['時裝','雙晶幻武','100','改變武器外觀，不變更原裝備能力。'],
+ ['坐騎','白馬、黑馬','各 150','騎乘時步行速度增加 20%，跑速增加 50%。攻擊時自動下馬。'],
+ ['寵物','寵物升級卷','100','一般寵物提升一級，最高三級。'],
+ ['道具','背包、倉庫、時裝擴充卷','各 50','請按需要擴充的空間選購。'],
+ ['道具','無視綁定卷','80','解除一件點裝的綁定，方便上架拍賣場。'],
+ ['道具','髮型、臉型變更卷','各 50','在原地開啟對應的外觀選單。']
+ ].map(([cat,n,v,d])=>`<div class="item"><small>${cat}</small><div><b>${n}　${v} 點</b><p>${d}</p></div></div>`).join('')+out
  $('body').innerHTML=out
  if($('query')){$('query').oninput=()=>find(k);if($('profession'))$('profession').onchange=()=>find(k);find(k)}
  document.title='雷沃林｜'+(labels[k]||'第七響');scrollTo(0,0);shut()
