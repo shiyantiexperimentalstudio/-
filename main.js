@@ -1,5 +1,5 @@
 (function web(){
-const $=k=>document.getElementById(k),A=(key,title,cls='')=>`<a class="${cls}" href="#${key}">${title}</a>`,link=(k,t)=>A(k,t,'gold'),tabs=a=>`<div class="tabs">${a.join('')}</div>`,pic=(k,t)=>`<a href="guide-${k}.jpg?v=144" target="_blank"><img loading="lazy" class="guide" src="guide-${k}.jpg?v=144" alt="${t}"></a>`,title=(a,b)=>`<small>${a}</small><h1>${b}</h1>`,p=t=>`<p>${t}</p>`,tbl=a=>`<div class="scroll"><table>${a.map((r,i)=>`<tr>${r.map(v=>i?`<td>${v}</td>`:`<th>${v}</th>`).join('')}</tr>`).join('')}</table></div>`,menu={
+const $=k=>document.getElementById(k),A=(key,title,cls='')=>`<a class="${cls}" href="#${key}">${title}</a>`,link=(k,t)=>A(k,t,'gold'),tabs=a=>`<div class="tabs">${a.join('')}</div>`,pic=(k,t)=>`<a href="guide-${k}.jpg?v=145" target="_blank"><img loading="lazy" class="guide" src="guide-${k}.jpg?v=145" alt="${t}"></a>`,title=(a,b)=>`<small>${a}</small><h1>${b}</h1>`,p=t=>`<p>${t}</p>`,tbl=a=>`<div class="scroll"><table>${a.map((r,i)=>`<tr>${r.map(v=>i?`<td>${v}</td>`:`<th>${v}</th>`).join('')}</tr>`).join('')}</table></div>`,menu={
 '最新消息':{latest:'本版更新',news:'更新情報',shop:'商城上架',patch:'冒險者快報'},
 '遊戲介紹':{intro:'世界觀',start:'新手教學','02':'操作方式',faq:'常見問題'},
 '職業殿堂':{jobs:'一轉職業',jobs2:'二轉職業','03':'成長與戰鬥',gear:'武器與防具'},
@@ -19,11 +19,11 @@ audio.onplay=()=>$('music').textContent='Ⅱ 暫停';audio.onpause=()=>$('music'
 $('music').onclick=()=>audio.paused?audio.play():audio.pause()
 $('songs').onchange=()=>{audio.src=$('songs').value;audio.play()}
 let idx=0
-window.slide=(inc,fixed)=>{idx=fixed??((idx+inc+3)%3);$('art').src=['title.png','guide-mentor.jpg?v=144','guide-world.jpg?v=144'][idx];$('art').style.filter=idx?'brightness(.72)':'';$('caption').textContent=['','六條道路\n十九種選擇','從星泉到日輪\n沿著第七響前行'][idx];$('cta').href='#'+['start','jobs','world'][idx];$('cta').textContent=['新手指南','探索職業','六國地圖'][idx]+'　→';document.querySelectorAll('.pip').forEach((n,i)=>n.classList.toggle('now',i===idx))}
+window.slide=(inc,fixed)=>{idx=fixed??((idx+inc+3)%3);$('art').src=['title.png','guide-mentor.jpg?v=145','guide-world.jpg?v=145'][idx];$('art').style.filter=idx?'brightness(.72)':'';$('caption').textContent=['','六條道路\n十九種選擇','從星泉到日輪\n沿著第七響前行'][idx];$('cta').href='#'+['start','jobs','world'][idx];$('cta').textContent=['新手指南','探索職業','六國地圖'][idx]+'　→';document.querySelectorAll('.pip').forEach((n,i)=>n.classList.toggle('now',i===idx))}
 const headlines=[['更新','七泉塔｜全職業新立像、技能與商城指南','latest'],['更新','重置卷登場：屬性與技能點各自重新分配','shop'],['職業','從六種一轉職業，走向十九條進階路線','jobs2'],['任務','交完上一份卷宗，下一位證人就會出現在追蹤欄','06'],['探險','第七泉塔開放紀行：四層塔樓與七位守關者','dungeon'],['生活','沿岸釣魚手冊：二十五處水域與五十種魚','10']]
 const news=()=>headlines.map(([a,b,k])=>A(k,`<span>${a}</span>${b}`,'notice')).join('')
 const jobs=D.names.slice(1).map((t,j)=>[j+1,0,t,'一轉',D.skills[j]]),all=jobs.concat(D.classes)
-function portrait([j,b,n],sex){return `<img loading="lazy" src="c${j}_${b}_${sex}.png?v=144" alt="${n}・${sex?'女':'男'}">`}
+function portrait([j,b,n],sex){return `<img loading="lazy" src="c${j}_${b}_${sex}.png?v=145" alt="${n}・${sex?'女':'男'}">`}
 function gallery(rows){return `<div class="gallery">${rows.map(([j,b,n],i)=>A('job-'+j+'-'+b,portrait([j,b,n],i%2)+`<small>${b?'二轉 · '+D.names[j]:'一轉 · Lv.10'}</small>${n}`,'portrait')).join('')}</div>`}
 function job(j,b){
  let a=all.find(r=>r[0]==j&&r[1]==b);if(!a)return gallery(jobs)
