@@ -24,7 +24,7 @@ window.slide=(inc,fixed)=>{idx=fixed??((idx+inc+3)%3);$('art').src=['title.png',
 const headlines=[['更新','二十款時裝與九色光暈','latest'],['衣櫥','三季穿搭與婚禮禮服','season'],['公會','公會城堡與據點建設','stronghold'],['戰場','據點戰與領地戰規則','war'],['生活','小屋與公會家具價目表','furniture'],['指南','新手出發與轉職','archive']]
 const news=(limit=headlines.length)=>headlines.slice(0,limit).map(([a,b,k])=>A(k,`<span>${a}</span>${b}`,'notice')).join('')
 const jobs=D.names.slice(1).map((t,j)=>[j+1,0,t,'一轉',D.skills[j]]),all=jobs.concat(D.classes)
-function portrait([j,b,n],sex){return `<img loading="lazy" src="c${j}_${b}_${sex}.png?v=147" alt="${n}・${sex?'女':'男'}">`}
+function portrait([j,b,n],sex){return `<img loading="lazy" src="c${j}_${b}_${sex}.png?v=168" alt="${n}・${sex?'女':'男'}">`}
 function gallery(rows){return `<div class="gallery">${rows.map(([j,b,n],i)=>A('job-'+j+'-'+b,portrait([j,b,n],i%2)+`<small>${b?'二轉 · '+D.names[j]:'一轉 · Lv.10'}</small>${n}`,'portrait')).join('')}</div>`}
 function job(j,b){
  let a=all.find(r=>r[0]==j&&r[1]==b);if(!a)return gallery(jobs)
@@ -60,7 +60,7 @@ function render(){
  const [k='home',a,b]=(location.hash.slice(1)||'home').split('-'),home=k=='home'
  $('hero').hidden=!home
  let out=''
- if(home)out=`<div class="cols"><div><small>WHAT’S NEW</small><h2>最新消息</h2>${news(3)+A('news','全部消息 →')}</div><div class="promo"><img src="c2_3_1.png?v=147" alt="雷法"><small>THE SEVENTH CHIME</small><h2>泉鐘只該<br>響六次。</h2>${A('read-0','閱讀《第七響》 →')}</div></div><h2>選擇你的第一個職業</h2>`+gallery(jobs)+link('jobs2','查看二轉分支 →')
+ if(home)out=`<div class="cols"><div><small>WHAT’S NEW</small><h2>最新消息</h2>${news(3)+A('news','全部消息 →')}</div><div class="promo"><img src="c2_3_1.png?v=168" alt="雷法"><small>THE SEVENTH CHIME</small><h2>泉鐘只該<br>響六次。</h2>${A('read-0','閱讀《第七響》 →')}</div></div><h2>選擇你的第一個職業</h2>`+gallery(jobs)+link('jobs2','查看二轉分支 →')
  else if(k==='archive')out=title('UPDATE','七泉塔｜冒險指南更新')+'<h2>選擇你的職業</h2><p>男女角色採用相同身高與體型。從冒險者出發，10 級先選擇一轉職業，50 級再到翠灣港尋找進階職業導師。職業圖鑑可以並排查看男女裝備與各分支技能。</p>'+tabs([A('jobs2','二轉圖鑑'),A('shop','商城商品'),A('06','任務追蹤')])+'<h2>第一次出發</h2><p>先在官網註冊，安裝啟動器並完成更新，按「開始遊戲」後再輸入帳號密碼。進入星泉城後，向新手教官領取裝備，打開背包穿戴，再去找露珠蛙。</p>'+'<h2>找隊友一起出發</h2><p>按 Y 開啟好友與組隊，按 M 查看地圖。挑戰一般副本可組成五人隊伍；第七泉塔則由五支隊伍共同挑戰四層塔樓、七位守關者。</p>'+link('dungeon','查看副本指南')
  else if(k=='news'||k=='patch')out=title('NEWS',labels[k])+news()+pic(k=='news'?'mall':'mentor','更新內容')
  else if(k=='start')out=teach()
