@@ -1,6 +1,7 @@
 (function web(){
 const $=k=>document.getElementById(k),A=(key,title,cls='')=>`<a class="${cls}" href="#${key}">${title}</a>`,link=(k,t)=>A(k,t,'gold'),tabs=a=>`<div class="tabs">${a.join('')}</div>`,pic=(k,t)=>`<a href="guide-${k}.jpg?v=145" target="_blank"><img loading="lazy" class="guide" src="guide-${k}.jpg?v=145" alt="${t}"></a>`,title=(a,b)=>`<small>${a}</small><h1>${b}</h1>`,p=t=>`<p>${t}</p>`,tbl=a=>`<div class="scroll"><table>${a.map((r,i)=>`<tr>${r.map(v=>i?`<td>${v}</td>`:`<th>${v}</th>`).join('')}</tr>`).join('')}</table></div>`,menu={
-'最新消息':{latest:'本版更新',stronghold:'公會城堡',war:'戰爭規則',fashion:'三季衣櫥',furniture:'家具價目表',news:'更新情報',shop:'商城上架',patch:'冒險者快報'},
+'最新消息':{latest:'本版更新',news:'消息索引',archive:'入門指南'},
+'商城與衣櫥':{shop:'商品目錄',fashion:'時裝圖鑑',halo:'武器與盾牌',season:'三季穿搭',bridal:'婚禮禮服',furniture:'家具價目表',stronghold:'公會城堡',war:'戰爭規則'},
 '遊戲介紹':{intro:'世界觀',start:'新手教學','02':'操作方式',faq:'常見問題'},
 '職業殿堂':{jobs:'一轉職業',jobs2:'二轉職業','03':'成長與戰鬥',gear:'武器與防具'},
 '世界探索':{world:'六國地圖','05':'怪物圖鑑',dungeon:'副本與團本','06':'主線與官階'},
@@ -20,8 +21,8 @@ $('music').onclick=()=>audio.paused?audio.play():audio.pause()
 $('songs').onchange=()=>{audio.src=$('songs').value;audio.play()}
 let idx=0
 window.slide=(inc,fixed)=>{idx=fixed??((idx+inc+3)%3);$('art').src=['title.png','guide-mentor.jpg?v=145','guide-world.jpg?v=145'][idx];$('art').style.filter=idx?'brightness(.72)':'';$('caption').textContent=['','六條道路\n十九種選擇','從星泉到日輪\n沿著第七響前行'][idx];$('cta').href='#'+['start','jobs','world'][idx];$('cta').textContent=['新手指南','探索職業','六國地圖'][idx]+'　→';document.querySelectorAll('.pip').forEach((n,i)=>n.classList.toggle('now',i===idx))}
-const headlines=[['時裝','20 系列男女實穿｜雙晶幻武與幻盾九色光暈','shop'],['指南','婚禮套裝、冒險夥伴與生活技能','latest'],['更新','公會新居｜從噴泉廣場走進城堡大廳','latest'],['公會','據點戰與領地戰：主堡攻防、加時與稅金','war'],['商城','小屋與公會家具｜金幣、點數價目表','furniture'],['時裝','三季實穿｜薄荷海風、格紋與初雪','fashion'],['更新','七泉塔｜全職業新立像、技能與商城指南','archive'],['更新','重置卷登場：屬性與技能點各自重新分配','shop'],['職業','從六種一轉職業，走向十九條進階路線','jobs2'],['任務','交完上一份卷宗，下一位證人就會出現在追蹤欄','06'],['探險','第七泉塔開放紀行：四層塔樓與七位守關者','dungeon'],['生活','沿岸釣魚手冊：二十五處水域與五十種魚','10']]
-const news=()=>headlines.map(([a,b,k])=>A(k,`<span>${a}</span>${b}`,'notice')).join('')
+const headlines=[['更新','二十款時裝與九色光暈','latest'],['衣櫥','三季穿搭與婚禮禮服','season'],['公會','公會城堡與據點建設','stronghold'],['戰場','據點戰與領地戰規則','war'],['生活','小屋與公會家具價目表','furniture'],['指南','新手出發與轉職','archive']]
+const news=(limit=headlines.length)=>headlines.slice(0,limit).map(([a,b,k])=>A(k,`<span>${a}</span>${b}`,'notice')).join('')
 const jobs=D.names.slice(1).map((t,j)=>[j+1,0,t,'一轉',D.skills[j]]),all=jobs.concat(D.classes)
 function portrait([j,b,n],sex){return `<img loading="lazy" src="c${j}_${b}_${sex}.png?v=147" alt="${n}・${sex?'女':'男'}">`}
 function gallery(rows){return `<div class="gallery">${rows.map(([j,b,n],i)=>A('job-'+j+'-'+b,portrait([j,b,n],i%2)+`<small>${b?'二轉 · '+D.names[j]:'一轉 · Lv.10'}</small>${n}`,'portrait')).join('')}</div>`}
@@ -47,7 +48,7 @@ function find(k){
 function icon(i){return D.icons.includes(+i)?`<img loading="lazy" src="i${i}.png" alt="">`:''}
 const price163=[["橡木書櫃", "65 點", "65 點"], ["旅行收納箱", "6,000 金幣", "6,000 公會金幣"], ["藏書矮櫃", "45 點", "45 點"], ["晨曦雙人床", "90 點", "—"], ["海風沙發", "85 點", "85 點"], ["亞麻餐桌", "70 點", "70 點"], ["橡木衣櫃", "65 點", "65 點"], ["金鶴屏風", "95 點", "95 點"], ["石砌壁爐", "100 點", "100 點"], ["圓桌", "22,000 金幣", "22,000 公會金幣"], ["茶几", "35 點", "35 點"], ["軟墊椅", "6,000 金幣", "6,000 公會金幣"], ["長凳", "8,000 金幣", "—"], ["衣帽架", "35 點", "35 點"], ["庭園綠植", "45 點", "45 點"], ["藍瓷茶具", "30 點", "30 點"], ["精裝書", "1,200 金幣", "—"], ["燭台", "25 點", "25 點"], ["花瓶", "30 點", "30 點"], ["盆栽", "20 點", "20 點"], ["小熊玩偶", "55 點", "55 點"], ["檯燈", "35 點", "35 點"], ["星泉城畫作", "80 點", "80 點"], ["孔雀藍掛毯", "90 點", "90 點"], ["壁燈", "40 點", "40 點"], ["拱窗", "75 點", "—"], ["吊燈", "100 點", "100 點"], ["編織地毯", "60 點", "60 點"], ["圓毯", "50 點", "50 點"]]
 const image163=(id,caption)=>`<figure><a href="spring163-${id}.png" target="_blank" rel="noopener"><img src="spring163-${id}.png" alt="${caption}" loading="lazy"></a><figcaption>${caption}</figcaption></figure>`
-const links163=()=>tabs([A('stronghold','公會城堡'),A('war','戰爭規則'),A('furniture','家具價格'),A('fashion','三季穿搭')])
+const links163=()=>tabs(Object.entries(menu['商城與衣櫥']).map(([key,name])=>A(key,name)))
 const wrap163=html=>'<div class="spring163">'+html+'</div>'
 const repair163=()=>'<h2>修理師的工作</h2>'+p('施放「緊急修補」時，修理師單膝跪地，頭頂的齒輪會旋轉，黃色讀條從左向右填滿。按 Esc 可中斷，本次不會完成修理。')+image163('repair','上排為男修理師，下排為女修理師。由左至右可見修補進度。')+p('城牆與城門修理包：在背包右鍵選取，金框代表已選中。下表為基礎成功率 40% 加上修理包後的數值。')+tbl([['修理包','價格','總成功率','讀條'],['不使用','—','40%','20 秒'],['+10%','80 點','50%','19.6 秒'],['+25%','160 點','65%','19.2 秒'],['+40%','250 點','80%','18.8 秒']])
 const fort163=()=>image163('plaza','公會庭院 · 雙層噴泉與城堡正門')+p('進入據點後，你會站在城牆內的噴泉旁。這裡是安全區，公會副本與遠征另有場地。沿廣場中軸走向主堡，踩上青色箭頭進入大廳。')+'<div class="pair163">'+image163('gate','正門傳送點')+image163('hall','無柱大廳 · 入口附近找家具商人薇拉')+'</div><h2>一套外觀，三處同步</h2>'+p('商城 → 公會 → 據點戰。兩款外觀各 300 點，城堡、城牆與城門一併換裝。外觀不影響防禦，城堡等級跟隨公會等級。')+'<div class="pair163">'+image163('blue','蒼穹尖塔 · 藍頂與高塔')+image163('red','赤銅重垣 · 赤頂與密集堡樓')+'</div>'
@@ -59,7 +60,7 @@ function render(){
  const [k='home',a,b]=(location.hash.slice(1)||'home').split('-'),home=k=='home'
  $('hero').hidden=!home
  let out=''
- if(home)out=`<div class="cols"><div><small>WHAT’S NEW</small><h2>最新消息</h2>${news()}</div><div class="promo"><img src="c2_3_1.png?v=147" alt="雷法"><small>THE SEVENTH CHIME</small><h2>泉鐘只該<br>響六次。</h2>${A('read-0','閱讀《第七響》 →')}</div></div><h2>選擇你的第一個職業</h2>`+gallery(jobs)+link('jobs2','查看二轉分支 →')
+ if(home)out=`<div class="cols"><div><small>WHAT’S NEW</small><h2>最新消息</h2>${news(3)+A('news','全部消息 →')}</div><div class="promo"><img src="c2_3_1.png?v=147" alt="雷法"><small>THE SEVENTH CHIME</small><h2>泉鐘只該<br>響六次。</h2>${A('read-0','閱讀《第七響》 →')}</div></div><h2>選擇你的第一個職業</h2>`+gallery(jobs)+link('jobs2','查看二轉分支 →')
  else if(k==='archive')out=title('UPDATE','七泉塔｜冒險指南更新')+'<h2>選擇你的職業</h2><p>男女角色採用相同身高與體型。從冒險者出發，10 級先選擇一轉職業，50 級再到翠灣港尋找進階職業導師。職業圖鑑可以並排查看男女裝備與各分支技能。</p>'+tabs([A('jobs2','二轉圖鑑'),A('shop','商城商品'),A('06','任務追蹤')])+'<h2>第一次出發</h2><p>先在官網註冊，安裝啟動器並完成更新，按「開始遊戲」後再輸入帳號密碼。進入星泉城後，向新手教官領取裝備，打開背包穿戴，再去找露珠蛙。</p>'+'<h2>找隊友一起出發</h2><p>按 Y 開啟好友與組隊，按 M 查看地圖。挑戰一般副本可組成五人隊伍；第七泉塔則由五支隊伍共同挑戰四層塔樓、七位守關者。</p>'+link('dungeon','查看副本指南')
  else if(k=='news'||k=='patch')out=title('NEWS',labels[k])+news()+pic(k=='news'?'mall':'mentor','更新內容')
  else if(k=='start')out=teach()
@@ -71,7 +72,7 @@ function render(){
  else if(k=='world')out=title('ATLAS','從星泉城到黎明天門')+p('練習場 → 星泉城 → 霜嶺河谷 → 月環森境。往蕨影高地可進苔光石窟，往銀樺林台則可到曜砂城。')+pic('world','世界地圖')+D.regions.map((n,i)=>`<h2>${n}</h2><b>${D.maps.slice(8+5*i,13+5*i).join(' → ')}</b>`+p(D.arc[i].replaceAll('|',''))).join('')+link('field','讀取野外證詞')
  else if(k=='field')out=title('FIELD NOTES','二十八份野外證詞')+details(D.details.filter(([n])=>n.includes('／')).map(([n,t])=>{let i=D.maps.findIndex(s=>n.startsWith(s));return [n,t+' '+(D.fields[i]||'')+' '+(D.mobs[i]||[]).map(([mob,l])=>mob+' Lv.'+l).join('、')]}))
  else if(k=='dungeon'||k==='finder')out=title('DUNGEONS　/　內含劇情','五座洞窟與第七泉塔')+p('六國各保管一把閘鑰。第三、第五把藏在聖城的戰史和霜冠的冰下，不從首領身上拾取。')+details(D.details.filter(([n])=>!n.includes('／')))+link('05','查詢等級與首領')
- else if(k=='shop')out=title('SHOP','商城商品一覽')+pic('mall','商城介面')+D.goods.map(([cat,id,price,[text,female]])=>`<div class="item">${icon(id)}<div><small>${cat}</small><br><b>${text.split('\n')[0]}</b>${text==female?'':'　／　'+female.split(' · ')[1].split('　')[0]}${p(text.split('\n').slice(1).join('\n'))}</div></div>`).join('')
+ else if(k=='shop')out=D.goods.map(([cat,id,price,[text,female]])=>`<div class="item">${icon(id)}<div><small>${cat}</small><br><b>${text.split('\n')[0]}</b>${text==female?'':'　／　'+female.split(' · ')[1].split('　')[0]}${p(text.split('\n').slice(1).join('\n'))}</div></div>`).join('')
  else if(k=='gear'||k=='items')out=title('CATALOGUE',k=='gear'?'職業武器與防具':'道具圖鑑')+(k=='gear'?'<select id="profession" aria-label="職業"><option value="">所有職業</option>'+all.map((r,i)=>`<option value="${i<6?-r[0]:i-5}">${i<6?'一轉':'二轉'} · ${r[2]}</option>`).join('')+'</select> ':tabs([A('gear','職業裝備'),A('10','採集材料與魚種'),A('shop','商城商品')]))+filter()
  else if(k=='album')out=title('GALLERY','遊戲圖集')+'<details><summary>泉鏡圖錄 · 怪物原畫</summary><img width=100% src=page0.png><img width=100% src=page1.png></details>'+['hud','hero','bag','skill','mentor','track','world','mall'].map(id=>pic(id,id)).join('')
  else if(k=='faq')out=title('FAQ','常見問題')+details([['一轉按鈕為何是灰色？','需要等級 10，並先分配所有冒險者技能點。'],['如何重新分配點數？','商城 → 道具。兩種重置卷各 250 點，右鍵確認後使用。'],['為什麼不能傳送？','要先造訪目的城鎮，並有足夠旅費。'],['怎麼離開卡住的地方？','按 ESC，選擇卡點（脫困）。'],['為何不能釣魚？','裝備釣竿並帶上魚餌，站在岸邊，星泉城水池不開放。'],['下一章怎麼接？','主線交卷後自動追蹤，按 L 查看下一站和等級門檻。']])
@@ -86,30 +87,24 @@ function render(){
  else if(pictures[k])out=pic(pictures[k],labels[k])+doc(k)
  else out=teach()
  const newGuide='<h2>七泉塔｜旅行準備</h2><p>背包初始 30 格、個人倉庫 20 格、衣櫥各分類 10 格。每張擴充卷增加 10 格，上限 200 格。衣櫥只需一張就能同時擴充套裝、武器、披風與其他四欄。</p><p>在衣櫥右鍵套用外觀，再按一次即可取消。想改變髮型或臉型，請在背包使用對應變更卷。向泡點商人兌換的哈士奇和黑貓是陪伴寵物，不能使用升級卷。</p>'
- if(k==='systems'||k==='09')out=newGuide+out
- if(k==='shop')out=out.replace(pic('mall','商城介面'),newGuide+pic('mall','商城介面'))
+ if(k==='09')out=newGuide+out+links163()
  if(k==='dungeon'||k==='finder')out=out+'<section id="queue153"><h2>J 鍵排本與入口</h2>'+`<article><h2>第一次，沿山路走進去</h2><p>達到等級後，親自穿過山洞或踏入第七泉塔，抵達內部入口才會開通。每個角色、每座副本分開記錄，探索外圍地圖不算。</p><h2>再訪，按 J 找隊友</h2><p>未組隊時在戶外按 J，選「副本」或「團本」，再選坦克、治療或輸出。每隊需要一位坦克、一位治療和三位輸出。一般副本滿五人，第七泉塔集齊五隊共二十五人後，所有人會收到傳送邀請。</p><p>請在 30 秒內確認。全員同意才會傳送至內部入口，有人拒絕、離線或逾時則取消配對。此功能需伺服器與遊戲更新後使用。</p><h2>入口實景｜五座山洞與四層泉塔</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:24px"><figure style="margin:0"><img style="display:block;width:100%;border-radius:8px" loading="lazy" src="gate151-4.jpg" alt="蕨影高地的苔光石窟入口"><figcaption>Lv.15　苔光石窟 · 蕨影高地　5 人</figcaption></figure><figure style="margin:0"><img style="display:block;width:100%;border-radius:8px" loading="lazy" src="gate151-12.jpg" alt="巨木岬的潮根沉穴入口"><figcaption>Lv.40　潮根沉穴 · 巨木岬　5 人</figcaption></figure><figure style="margin:0"><img style="display:block;width:100%;border-radius:8px" loading="lazy" src="gate151-17.jpg" alt="燧石峽的熔鐵礦坑入口"><figcaption>Lv.52　熔鐵礦坑 · 燧石峽　5 人</figcaption></figure><figure style="margin:0"><img style="display:block;width:100%;border-radius:8px" loading="lazy" src="gate151-27.jpg" alt="幽影裂谷的無燈深窟入口"><figcaption>Lv.76　無燈深窟 · 幽影裂谷　5 人</figcaption></figure><figure style="margin:0"><img style="display:block;width:100%;border-radius:8px" loading="lazy" src="gate151-36.jpg" alt="流金階地的葬日王陵入口"><figcaption>Lv.96　葬日王陵 · 流金階地　5 人</figcaption></figure><figure style="margin:0"><img style="display:block;width:100%;border-radius:8px" loading="lazy" src="gate151-37.jpg" alt="黎明天門的第七泉塔入口"><figcaption>Lv.100　第七泉塔 · 黎明天門　25 人</figcaption></figure></div></article>`+'</section>'
- if(k==='shop')out='<h2>商城道具｜改名卷 · 300 點</h2><p>背包右鍵使用，輸入 2～16 字的中文、英文字母或數字。確認成功後消耗一張，角色等級與裝備保留。</p>'+out
- if(k==='latest')out=title('UPDATE','七泉塔｜公會新居與三季衣櫥')+links163()+wrap163(fort163()+style163())+link('archive','前期更新：職業與新手指南')
- if(['stronghold','war','fashion','furniture'].includes(k))out=title('RHAEVORYN',labels[k])+links163()+wrap163(({stronghold:fort163,war:rules163,fashion:style163,furniture:furniture163})[k]())
- if(k==='13')out=links163()+wrap163(fort163())+doc('13')
- if(k==='12')out=links163()+wrap163(image163('trade','玩家交易｜左邊是自己，右邊是對方，各有 20 格。')+p('右鍵點選玩家提出交易。按 I 開啟背包，把物品拖入左側，核對雙方物品和金幣後再確認。任一方更改內容，雙方都要重新確認。')+p('按 Y 切換好友與組隊。好友列可密語、查看地點、傳送或移除好友。右鍵點隊員血條可設定王冠、奶瓶或盾牌標記。隊員離開或被移出時，全隊都會收到通知。'))+doc('12')+wrap163(image163('house','小屋家具｜木製櫃架、織錦床組、沙發和桌几。'))
- if(k==='shop'||k==='09')out=links163()+wrap163(style163()+wedding164())+out.replace(pic('mall','商城介面'),'').replace(pic('mall',labels[k]),'')
- if(k==='news')out=out.replace(pic('mall','更新內容'),wrap163(image163('plaza','公會據點 · 噴泉廣場')))
- if(k==='latest')out=title('UPDATE','星泉婚禮與冒險夥伴')+p('本次改版內容將隨玩家端更新開放。')+tabs([A('12','玩家交易'),A('10','生活技能'),A('11','寵物與坐騎'),A('06','任務指南')])+wrap163(wedding164()+p('按 L 查看可接取任務，只列出已達等級門檻的委託。拖曳過的視窗會記住位置。')+image163('pets','白馬與哈士奇'))+out
+ if(k==='shop')out=title('SHOP','商城商品一覽')+links163()+'<h2>商城道具｜改名卷 · 300 點</h2><p>背包右鍵使用，輸入 2～16 字的中文、英文字母或數字。確認成功後消耗一張，角色等級與裝備保留。</p>'+out
+ if(k==='latest')out=title('UPDATE','二十款時裝與九色光暈')+p('二十款時裝各有男女剪裁。雙晶幻武與幻盾可以各自選色，也能同時啟用。')+tabs([A('fashion','查看男女實穿'),A('halo','比較九種光色'),A('shop','商品目錄')])
+ const pages={stronghold:fort163,war:rules163,season:style163,bridal:wedding164,furniture:()=>image163('house','小屋家具實品')+furniture163()}
+ if(Object.hasOwn(pages,k))out=title('RHAEVORYN',labels[k])+links163()+wrap163(pages[k]())
+ if(k==='13')out=doc('13')+tabs([A('stronghold','公會城堡'),A('war','戰爭規則')])
+ if(k==='12')out=wrap163(image163('trade','玩家交易｜左邊是自己，右邊是對方，各有 20 格。')+p('右鍵點選玩家提出交易。按 I 開啟背包，把物品拖入左側，核對雙方物品和金幣後再確認。任一方更改內容，雙方都要重新確認。')+p('按 Y 切換好友與組隊。好友列可密語、查看地點、傳送或移除好友。右鍵點隊員血條可設定王冠、奶瓶或盾牌標記。隊員離開或被移出時，全隊都會收到通知。'))+doc('12')
  if(k==='06')out=p('按 L → 可接取任務。未達等級的任務不顯示。跑商從 30 級開始，公會委託與公會跑商分別從 10 級、50 級開始。')+out
- if(k==='fashion')out+=wrap163(wedding164())
- if(k==='furniture')out=wrap163(image163('house','小屋家具實品'))+out
- if(k==='patch')out=title('NEWS',labels[k])+news()
- if(['shop','latest','fashion'].includes(k)){
+ if(k==='fashion'||k==='halo'){
  const series=["星港領航","紅茶獵人","青瓷雨","月桂樂章","黑莓夜巡","珊瑚潛旅","橙花日記","霓虹快遞","薄荷冰室","晚霞祭典","霜羽華爾滋","焦糖書店","午夜車站","雪莓滑雪","銀河占星","墨竹劍客","沙海尋寶","玫瑰紙牌","蒸汽時計","白夜薔薇"], tones=["紅", "橙", "黃", "綠", "冰藍", "深藍", "紫", "粉", "白"]
  const frame=(i,n,src,label)=>`<span role="img" aria-label="${label}" style="display:block;flex:1;aspect-ratio:340/400;background:url(${src}166.webp) ${100*(i%n)/(n-1)}% ${100*Math.floor(i/n)/(n===8?4:2)}% / ${100*n}% auto no-repeat"></span>`
- out=`<section style="margin:1em auto 2em"><small>RHAEVORYN　／　COLLECTION 01</small><h2>二十款時裝，四十種剪裁</h2><p>從星港領航到白夜薔薇，每款都有男女兩種版型。在商城「時裝 → 套裝」選購，右鍵穿脫，不改變裝備能力。</p>
+ out=title('COLLECTION',labels[k])+links163()+(k==='fashion'?`<section><h2>二十款時裝，四十種剪裁</h2>
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:15px">${series.map((v,i)=>`<article style="border-radius:10px;overflow:hidden;background:#304956;text-align:center"><div style="display:flex">${frame(i*2,8,'runway',v+' 男款')}${frame(i*2+1,8,'runway',v+' 女款')}</div><div style="color:#ffe3aa;padding:8px">${v}</div></article>`).join('')}</div>
- <h2>雙晶幻武與雙晶幻盾｜九色光暈</h2><p>在「時裝衣櫥 → 武器」分別為武器和盾牌選色。兩者可同時啟用，選「原色」即可恢復原本外觀。光暈不受精煉等級影響。</p>
- <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${tones.map((v,i)=>`<div style="text-align:center;background:#304956;color:white;border-radius:8px;overflow:hidden;padding-bottom:8px"><div style="display:flex">${frame(i,3,'halo',v+'光暈')}</div>${v}</div>`).join('')}</div></section>`+out
+ </section>`:`<section><h2>雙晶幻武與雙晶幻盾｜九色光暈</h2><p>在「時裝衣櫥 → 武器」分別為武器和盾牌選色。兩者可同時啟用，選「原色」即可恢復原本外觀。光暈不受精煉等級影響。</p>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${tones.map((v,i)=>`<div style="text-align:center;background:#304956;color:white;border-radius:8px;overflow:hidden;padding-bottom:8px"><div style="display:flex">${frame(i,3,'halo',v+'光暈')}</div>${v}</div>`).join('')}</div></section>`)
  }
- $('body').innerHTML=out
+ $('body').innerHTML=out;document.querySelectorAll('#body .tabs a').forEach(el=>{if(el.hash==='#'+k)el.setAttribute('aria-current','page')})
  if($('query')){$('query').oninput=()=>find(k);if($('profession'))$('profession').onchange=()=>find(k);find(k)}
  document.title='雷沃林｜'+(labels[k]||'第七響');scrollTo(0,0);shut()
 }
