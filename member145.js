@@ -31,11 +31,11 @@
 
  const status=document.getElementById('realm154')
  let busy=false,next
- function display(ok,checking=false){
+ function display(ok,checking=false,unknown=false){
   const login=document.querySelector('#nav .member')
   if(login)login.disabled=!ok
-  status.classList.toggle('live',ok)
-  const text=checking?'正在確認伺服器狀態…':ok?'伺服器開放中　｜　可註冊、登入':'伺服器維護中　｜　註冊與登入暫停，下載及冒險指南照常開放'
+  status.classList.toggle('live',ok&&!unknown)
+  const text=unknown?'暫時無法確認連線　｜　可直接嘗試註冊或登入，稍後自動重試':checking?'正在確認伺服器狀態…':ok?'伺服器開放中　｜　可註冊、登入':'伺服器維護中　｜　註冊與登入暫停，下載及冒險指南照常開放'
   if(status.textContent!==text)status.textContent=text
   for(const a of document.querySelectorAll('a[data-closed154],a[href^="'+portal+'/member.html"]')){
    if(ok){
@@ -59,16 +59,16 @@
  async function check(){
   if(busy||document.hidden)return
   busy=true;clearTimeout(next)
-  const abort=new AbortController(),limit=setTimeout(()=>abort.abort(),5000)
-  let ok=false
+  const abort=new AbortController(),limit=setTimeout(()=>abort.abort(),10000)
+  let ok=null
   try{
    const r=await fetch(portal+'/status154',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:abort.signal})
-   ok=r.ok&&(await r.json()).online===true
-  }catch{}finally{clearTimeout(limit);busy=false;display(ok);next=setTimeout(check,20000)}
+   if(r.ok){const data=await r.json();if(typeof data.online==="boolean")ok=data.online}
+  }catch{}finally{clearTimeout(limit);busy=false;display(ok!==false,false,ok===null);next=setTimeout(check,ok===null?6000:20000)}
  }
- document.addEventListener('DOMContentLoaded',()=>{display(false,true);check()})
+ document.addEventListener('DOMContentLoaded',()=>{display(true,true);check()})
  window.addEventListener('online',check)
- window.addEventListener('offline',()=>display(false))
+ window.addEventListener('offline',()=>display(true,false,true))
  window.addEventListener('pageshow',e=>{if(e.persisted)check()})
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();refresh()}})
 })()
